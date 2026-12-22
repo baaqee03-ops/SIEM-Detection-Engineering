@@ -1,0 +1,6 @@
+Detection_ID,Detection_Name,Platform,MITRE_Technique,Severity,Threshold,Time_Window,Status
+DET-001,Repeated Failed Logins,Sentinel,T1110,Medium,5,15 minutes,Experimental
+DET-002,Repeated Failed Logins,Splunk,T1110,Medium,5,15 minutes,Experimental
+DET-003,Potential Password Spraying,Sentinel,T1110.003,High,5 users,15 minutes,Experimental
+DET-004,Potential Password Spraying,Splunk,T1110.003,High,5 users,15 minutes,Experimental
+DET-005,Windows Failed Logon,Sigma,,Low,1,Single event,Experimental
