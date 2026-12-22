@@ -1,0 +1,11 @@
+
+index=wineventlog EventCode=4625 earliest=-24h
+| eval user=lower(TargetUserName)
+| where isnotnull(IpAddress)
+    AND IpAddress!="-"
+    AND isnotnull(user)
+| bin _time span=15m
+| stats count AS FailedLogins
+    BY _time user IpAddress
+| where FailedLogins >= 5
+| sort - FailedLogins
