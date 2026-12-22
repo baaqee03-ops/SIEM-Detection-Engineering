@@ -1,0 +1,16 @@
+
+// Detection: Repeated Windows failed logons
+// MITRE ATT&CK: T1110
+
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| where isnotempty(IpAddress)
+| where IpAddress != "-"
+| where isnotempty(TargetUserName)
+| extend User = tolower(TargetUserName)
+| summarize FailedLogins = count()
+    by User, IpAddress,
+    bin(TimeGenerated, 15m)
+| where FailedLogins >= 5
+| order by FailedLogins desc
